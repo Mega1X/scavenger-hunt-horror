@@ -9,6 +9,7 @@ const LocationViewer = () => {
     const navigate = useNavigate();
     const [location, setLocation] = useState(null);
     const [phase, setPhase] = useState('scanning'); // scanning, playing, done
+    const [videoError, setVideoError] = useState(false);
     const videoRef = useRef(null);
 
     useEffect(() => {
@@ -53,14 +54,40 @@ const LocationViewer = () => {
     return (
         <div className="location-viewer" style={{ width: '100vw', height: '100vh', background: 'black', position: 'relative' }}>
             {phase === 'playing' && location && (
-                <video
-                    ref={videoRef}
-                    src={`/assets/videos/${location.video}`}
-                    autoPlay
-                    playsInline
-                    onEnded={handleVideoEnd}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
+                <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
+                    {!videoError ? (
+                        <video
+                            ref={videoRef}
+                            src={`/assets/videos/${location.video}`}
+                            autoPlay
+                            playsInline
+                            onEnded={handleVideoEnd}
+                            onError={() => {
+                                console.log("Video failed, switching to fallback");
+                                setVideoError(true);
+                                setTimeout(handleVideoEnd, 3000);
+                            }}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
+                    ) : (
+                        <div style={{ width: '100%', height: '100%', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
+                            <img
+                                src="/assets/images/lockers_scare.png"
+                                alt="Scare"
+                                style={{
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'cover',
+                                    animation: 'scareShake 0.1s infinite',
+                                    filter: 'contrast(1.2) brightness(0.8)'
+                                }}
+                            />
+                            <div style={{ position: 'absolute', bottom: '20px', left: '0', width: '100%', textAlign: 'center', color: 'red', textShadow: '0 0 5px black' }}>
+                                <GlitchText text="SIGNAL CORRUPTED - ENTITY DETECTED" />
+                            </div>
+                        </div>
+                    )}
+                </div>
             )}
 
             {phase === 'done' && location && (

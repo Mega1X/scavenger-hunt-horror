@@ -9,6 +9,15 @@
     "sanityCost": 10
   },
   {
+    "id": "library_ghost",
+    "name": "The Silent Stacks",
+    "qrCodeId": "lib-ghost",
+    "type": "lore",
+    "video": "library_whisper.mp4",
+    "clue": "Shhh...",
+    "sanityCost": 5
+  },
+  {
     "id": "library_corner",
     "name": "Silent Reading Nook",
     "qrCodeId": "lib-2",
