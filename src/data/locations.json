@@ -1,0 +1,19 @@
+[
+  {
+    "id": "lockers_main",
+    "name": "The Weeping Lockers",
+    "qrCodeId": "locker-1",
+    "type": "scare",
+    "video": "lockers_glitch.mp4",
+    "clue": "Turn around...",
+    "sanityCost": 10
+  },
+  {
+    "id": "library_corner",
+    "name": "Silent Reading Nook",
+    "qrCodeId": "lib-2",
+    "type": "lore",
+    "text": "They say the librarian never actually left...",
+    "sanityCost": 5
+  }
+]
