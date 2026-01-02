@@ -14,7 +14,7 @@ Run these commands in your VS Code terminal:
 ```bash
 # Link your local code to the new GitHub repo
 # REPLACE <YOUR_USERNAME> with your actual GitHub username!
-git remote add origin https://github.com/<YOUR_USERNAME>/scavenger-hunt-public.git
+git remote add origin https://github.com/Mega1X/scavenger-hunt-horror.git
 
 # Rename main branch to 'main' if needed
 git branch -M main
